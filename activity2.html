@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Number Check</title>
+        <style>
+            body{
+                font-family: Arial;
+                text-align: center;
+                background-color:rgb(168, 230, 255);
+            }
+            #result{
+                font-weight: bold;
+                margin-top: 10px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h2>🎯Number Checker</h2>
+        <p>Enter a number between <b>100</b>and <b>300</b></p>
+        <input id="id1" type="number" min="100" max="300" required>
+        <button onclick="myFunction()">Check</button>
+        <p id="result"></p>
+
+        <script>
+            function myFunction(){
+                var inpObj = document.getElementById("id1");
+                var result = document.getElementById("result");
+
+                if (!inpObj.checkValidity()){
+                    result.innerHTML = "❌" + inpObj.validationMessage;
+                    result.style.color = "red";
+                }else{
+                    result.innerHTML = "✅ Great!" + inpObj.value + "is valid.";
+                    result.style.color = "green";
+                }
+            }
+        </script>
+
+    </body>
+</html>
